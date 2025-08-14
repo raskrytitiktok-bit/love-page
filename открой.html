@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>Для Полины от Артёма ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(270deg, #fbc2eb, #a6c1ee, #fbc2eb);
+    background-size: 600% 600%;
+    animation: bgGradient 12s ease infinite;
+    overflow: hidden;
+  }
+  @keyframes bgGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  .card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    animation: fadeIn 1s ease;
+  }
+  .title {
+    font-size: 22px;
+    color: #ff2e6a;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .question {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+  button {
+    padding: 12px 24px;
+    margin: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.3s, background 0.3s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+  #yes {
+    background: #ff5f8f;
+    color: white;
+  }
+  #yes:hover {
+    background: #ff2e6a;
+  }
+  #no {
+    background: #ddd;
+  }
+  #no:hover {
+    background: #bbb;
+  }
+  #answer {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ff2e6a;
+    font-weight: bold;
+    opacity: 0;
+    white-space: pre;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff5f8f;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+  }
+  #retry {
+    margin-top: 15px;
+    color: #444;
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh) scale(0.5);
+      opacity: 0;
+    }
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+  }
+</style>
+</head>
+<body>
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <div class="title">Для Полины от Артёма ❤️</div>
+    <div class="question">Ты меня любишь?</div>
+    <div>
+      <button id="yes">Да</button>
+      <button id="no">Нет</button>
+    </div>
+    <div id="answer"></div>
+    <div id="retry">Попробуй ещё раз 😊</div>
+  </div>
+  <div class="hearts" id="hearts"></div>
+
+<script>
+const answer = document.getElementById('answer');
+const retry = document.getElementById('retry');
+const music = document.getElementById('bg-music');
+const textToShow = "И я тебя люблю 💖";
+let baseHeartsInterval;
+
+document.getElementById('yes').onclick = () => {
+  retry.style.opacity = 0;
+  typeText(answer, textToShow);
+  createHeartsBurst();
+  music.play().catch(()=>{});
+};
+
+document.getElementById('no').onclick = () => {
+  answer.style.opacity = 0;
+  retry.style.opacity = 0;
+  setTimeout(() => {
+    retry.style.opacity = 1;
+  }, 500);
+};
+
+// Плавное появление текста по буквам
+function typeText(element, text) {
+  element.style.opacity = 1;
+  element.textContent = '';
+  let i = 0;
+  const interval = setInterval(() => {
+    element.textContent += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 120);
+}
+
+// Бесконечные сердечки
+function createFloatingHearts() {
+  const heartsContainer = document.getElementById('hearts');
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '💖';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Запускаем бесконечный поток сердечек
+function startHearts() {
+  baseHeartsInterval = setInterval(createFloatingHearts, 600);
+}
+startHearts();
+
+// Взрыв сердечек при «Да»
+function createHeartsBurst() {
+  for (let i = 0; i < 30; i++) {
+    createFloatingHearts();
+  }
+}
+</script>
+</body>
+</html>
